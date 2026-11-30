@@ -237,6 +237,3 @@ insert into public.areas(nombre,grupo,orden) values
  ('Cisternas de agua potable (5 en plantel)','Infraestructura y seguridad',84),
  ('Drenaje de aguas negras (4 en plantel)','Infraestructura y seguridad',85),
  ('Tambos de basura','Infraestructura y seguridad',86);
-
--- ---------- Dar de alta a una persona del personal (haz esto DESPUÉS de crearla en Authentication > Users) ----------
--- insert into public.personal(user_id, nombre) values ('PEGA-AQUÍ-EL-UUID-DEL-USUARIO', 'Nombre de la persona');
