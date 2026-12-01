@@ -75,7 +75,6 @@ main{padding:0 12px;margin-top:14px}
 }
 @media (prefers-reduced-motion:no-preference){.ticket{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.97);opacity:0}}}
 
-/* ===== Rediseño ===== */
 header{position:relative;overflow:hidden;background:radial-gradient(520px 240px at 88% -20%,rgba(255,255,255,.18),transparent 65%),linear-gradient(135deg,var(--hero1),var(--hero2))}
 header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
 .eyebrow{margin:0 0 6px;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fcd34d}
@@ -98,7 +97,6 @@ footer b{color:var(--ink)}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}}
 @media (max-width:520px){.hero{padding:22px 16px 60px;gap:14px}.logo{width:68px;height:68px}.steps{grid-template-columns:1fr}}
 
-/* ===== Mejoras ===== */
 .prog{list-style:none;display:flex;margin:12px 0 2px;padding:0}
 .prog li{flex:1;text-align:center;font-size:.8rem;color:var(--mute);position:relative;padding-top:30px}
 .prog li::before{content:"";position:absolute;top:0;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--line);z-index:1;font-size:.8rem;line-height:22px;color:var(--brand-ink)}
@@ -190,7 +188,6 @@ button.del:disabled{color:var(--mute);border-color:var(--line);opacity:.85;curso
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ====== CONFIGURACIÓN: pega aquí los datos de TU proyecto de Supabase ====== */
 var SUPABASE_URL='https://iwnckhzjlsogronmhpau.supabase.co';
 var SUPABASE_KEY='sb_publishable_GOLH1jR1n_Pba4Q5f_wukQ_i1VeHhSZ'; /* la clave anon/publishable. NUNCA la service_role/secret */
 var MAX_FOTO=500000; /* bytes; el bucket de Storage acepta hasta 600 000 */
@@ -239,7 +236,7 @@ var o=document.createElement('option');o.value=o.textContent=a.nombre;g[a.grupo]
 sb('/rest/v1/areas?select=nombre,grupo&activa=eq.true&order=orden').then(function(l){if(!l.length)throw new Error('vacía');pintarAreas(l)})
 .catch(function(){var l=[];AREAS_RESPALDO.forEach(function(g){g[1].forEach(function(n){l.push({nombre:n,grupo:g[0]})})});$('area').innerHTML='<option value="">Selecciona un área</option>';pintarAreas(l);toast('No se pudo cargar la lista actualizada de áreas; se usa la guardada en la página.')});
 
-/* Foto: se reduce hasta pesar menos de MAX_FOTO y se sube como archivo a Storage (ya no es base64 en una celda) */
+/* Foto: se reduce hasta pesar menos de MAX_FOTO y se sube como archivo a Storage  */
 function comprimir(file,cb){var u=URL.createObjectURL(file),im=new Image();
 im.onload=function(){URL.revokeObjectURL(u);var L=[1280,1024,800],Q=[.7,.6,.5],i=0;
 (function paso(){var k=Math.min(1,L[i]/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
