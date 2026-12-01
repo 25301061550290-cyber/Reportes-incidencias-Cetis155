@@ -159,7 +159,7 @@ insert into public.areas(nombre,grupo,orden) values
  ('Aula 6','Aulas',6),
  ('Aula 7','Aulas',7),
  ('Aula 8','Aulas',8),
- ('Aula 09','Aulas',9),
+ ('Aula 9','Aulas',9),
  ('Aula 10','Aulas',10),
  ('Aula 11','Aulas',11),
  ('Aula 12','Aulas',12),
